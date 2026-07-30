@@ -1,0 +1,30 @@
+{
+  "route": {
+    "rule_set": [
+      {
+        "tag": "geoip-ru",
+        "type": "remote",
+        "format": "binary",
+        "url": "https://raw.githubusercontent.com/retry7071/streisandsrs/39e87676edf14788250c47d9406116212a742966/geoip-ru.srs",
+        "download_detour": "direct"
+      },
+      {
+        "tag": "geosite-ru",
+        "type": "remote",
+        "format": "binary",
+        "url": "https://raw.githubusercontent.com/retry7071/streisandsrs/39e87676edf14788250c47d9406116212a742966/geosite-ru.srs",
+        "download_detour": "direct"
+      }
+    ],
+    "rules": [
+      {
+        "rule_set": [
+          "geoip-ru",
+          "geosite-ru"
+        ],
+        "outbound": "direct"
+      }
+    ],
+    "final": "proxy"
+  }
+}
